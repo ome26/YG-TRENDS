@@ -914,8 +914,8 @@ app.get("/test-delivered", (req,res)=>{
 res.send("Delivered Route Working");
 });
 
-app.listen(5000,()=>{
+const PORT = process.env.PORT || 5000;
 
-console.log("Server running on port 5000");
-
+app.listen(PORT, () => {
+    console.log(`YG Trends server running on port ${PORT}`);
 });
