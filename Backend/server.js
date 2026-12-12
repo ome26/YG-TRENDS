@@ -26,22 +26,13 @@ app.use(express.json());
 
 // ================= MONGODB CONNECTION =================
 
-require("dotenv").config();
+
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log("MongoDB Connected"))
     .catch(err => console.error("MongoDB connection error:", err));
 
  
-// mongoose.connect("mongodb+srv://Ome26:YGtrend@cluster0.46k16u0.mongodb.net/ygtrends")
-
-// .then(() => console.log("MongoDB Connected"))
-
-// .catch(err => console.log(err));
-
-// mongoose.connect("mongodb+srv://Ome26:light26@cluster0.46k16u0.mongodb.net/ygtrends")
-//     .then(() => console.log("MongoDB Connected"))
-//     .catch(err => console.log("MongoDB connection error:", err));
 
 
 // ================= TEST ROUTES =================
@@ -313,13 +304,16 @@ res.json({success:false});
 
 app.post("/admin-login", (req, res) => {
 
-const { username, password } = req.body;
+    const { username, password } = req.body;
 
-if(username === "admin" && password === "1234"){
-  res.json({ success: true });
-}else{
-  res.json({ success: false });
-}
+    if (
+        username === process.env.ADMIN_USERNAME &&
+        password === process.env.ADMIN_PASSWORD
+    ) {
+        res.json({ success: true });
+    } else {
+        res.json({ success: false });
+    }
 
 });
 
